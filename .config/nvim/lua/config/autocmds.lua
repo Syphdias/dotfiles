@@ -4,7 +4,7 @@
 
 -- textwidth for gitcommit and markdown
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = { "markdown" },
+  pattern = { "gitcommit" },
   callback = function()
     vim.opt_local.textwidth = 72
   end,
