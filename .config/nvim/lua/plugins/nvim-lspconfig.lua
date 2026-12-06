@@ -34,7 +34,7 @@ return {
               "!Select sequence",
               "!Split",
               "!Split sequence",
-              -- CloudFormation
+              -- GitLab CI
               "!reference",
             },
           },
