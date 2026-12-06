@@ -13,7 +13,7 @@ local current_line = { current_line = true }
 local virtual_text_current_line = vim.tbl_extend("force", virtual_text, current_line)
 
 ---@param param integer|table
----  - number: Set absolute diagnostic level (1-7)
+---  - number: Set absolute diagnostic level (clamped to 1-9)
 ---  - table: Relative change with {change=number}
 ---@param notify? boolean: Notify current level and if at min/max
 ---@return nil
@@ -82,26 +82,21 @@ ChangeDiagnosticsLevel = function(param, notify)
     new_level = param
   end
 
-  if diagnostics_levels[new_level]["config"] then
-    DIAGNOSTICS_LEVEL = new_level
-    DIAGNOSTICS_ON_CURSOR = diagnostics_levels[DIAGNOSTICS_LEVEL]["cursor"]
-    vim.diagnostic.config(diagnostics_levels[DIAGNOSTICS_LEVEL]["config"])
-    if notify then
-      vim.notify(
-        "Diagnostics at "
-          .. DIAGNOSTICS_LEVEL
-          .. "/"
-          .. #diagnostics_levels
-          .. "\n"
-          .. diagnostics_levels[DIAGNOSTICS_LEVEL]["name"]
-      )
-    end
-  end
+  -- clamp to valid range so cycling past either end stays at the limit
+  local max_level = #diagnostics_levels
+  DIAGNOSTICS_LEVEL = math.max(1, math.min(new_level, max_level))
+  local level = diagnostics_levels[DIAGNOSTICS_LEVEL]
+  DIAGNOSTICS_ON_CURSOR = level.cursor
+  vim.diagnostic.config(level.config)
 
-  if DIAGNOSTICS_LEVEL == 1 then
-    vim.notify("Diagnostics at minimum\n" .. diagnostics_levels[DIAGNOSTICS_LEVEL]["name"])
-  elseif DIAGNOSTICS_LEVEL == #diagnostics_levels then
-    vim.notify("Diagnostics at maximum\n" .. diagnostics_levels[DIAGNOSTICS_LEVEL]["name"] .. " " .. DIAGNOSTICS_LEVEL)
+  if notify then
+    local limit = ""
+    if DIAGNOSTICS_LEVEL == 1 then
+      limit = " (minimum)"
+    elseif DIAGNOSTICS_LEVEL == max_level then
+      limit = " (maximum)"
+    end
+    vim.notify("Diagnostics at " .. DIAGNOSTICS_LEVEL .. "/" .. max_level .. limit .. "\n" .. level.name)
   end
 end
 
