@@ -3,22 +3,48 @@ return {
   {
     "nvim-treesitter/nvim-treesitter",
     opts = {
-      auto_install = true,
       ensure_installed = {
+        -- shells
+        "zsh",
         "bash",
+        -- git
+        "diff",
+        "gitcommit",
+        "git_config",
+        "git_rebase",
+        "gitignore",
+        -- python
+        "python",
+        "jinja",
+        "jinja_inline",
+        -- go
+        "go",
+        "gosum",
+        "gomod",
+        "templ",
+        -- devops
+        "terraform",
+        "hcl",
+        "pulumi",
+        "nix",
+        "helm",
+        "just",
+        -- web
         "html",
         "javascript",
-        "json",
-        "lua",
-        "markdown",
-        "markdown_inline",
-        "python",
-        "query",
-        "regex",
         "tsx",
         "typescript",
-        "vim",
+        -- text
+        "markdown",
+        "markdown_inline",
+        "query",
+        "regex",
+        -- misc
+        "json",
         "yaml",
+        "vim",
+        "lua",
+        "zig",
       },
 
       indent = {
