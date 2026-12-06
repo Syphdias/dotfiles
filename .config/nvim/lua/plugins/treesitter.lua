@@ -25,7 +25,6 @@ return {
         -- devops
         "terraform",
         "hcl",
-        "pulumi",
         "nix",
         "helm",
         "just",
