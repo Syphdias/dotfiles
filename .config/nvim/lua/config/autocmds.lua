@@ -36,7 +36,7 @@ vim.api.nvim_create_autocmd("FileType", {
 -- autoreload kitty config edits
 vim.api.nvim_create_autocmd("BufWritePost", {
   pattern = { "*/kitty.conf" },
-  command = "silent !pkill -SIGUSR1 kitty)",
+  command = "silent !pkill -SIGUSR1  kitty",
 })
 
 -- Disable re-reading file descriptors that will then be gone
