@@ -57,14 +57,31 @@ for _, k in ipairs({
     vim.keymap.set("i", lhs, "<C-o>" .. rhs, { desc = k[3] })
   end
 end
-for _, k in ipairs({
-  { { "<A-Up>", "<A-K>" }, "'<-\" . (v:count1 + 1)", "Move selection up" },
-  { { "<A-Down>", "<A-J>" }, "'>+\" . v:count1", "Move selection down" },
-}) do
-  local rhs = ":<C-u>execute \"'<,'>move " .. k[2] .. "<CR>gv=gv"
-  for _, lhs in ipairs(k[1]) do
-    vim.keymap.set("x", lhs, rhs, { silent = true, desc = k[3] })
-  end
-end
+
+vim.keymap.set("n", "<leader>ot", function()
+  Snacks.picker.files({
+    dirs = { "~/Documents/obsidian-palace/_meta/templates" },
+
+    confirm = function(picker, item)
+      picker:close()
+
+      -- `files` items usually have `file` (full path); fall back to `path` if needed
+      local path = item.file or item.path
+      if not path then
+        vim.notify("No file path on item", vim.log.levels.ERROR)
+        return
+      end
+
+      -- Read file into a Lua table of lines
+      local lines = vim.fn.readfile(path)
+
+      -- Insert lines at current cursor position in the current buffer
+      local row = vim.api.nvim_win_get_cursor(0)[1] - 1
+      vim.api.nvim_buf_set_lines(0, row, row, true, lines)
+    end,
+  })
+  -- FIXME: https://www.perplexity.ai/search/08786492-0f51-4bf9-a95b-636f58ddfb7f
+  -- merge frontmatter with front-matter.nvim?
+end, { desc = "Obisidian Template" })
 
 -- FIXME: open Trouble Qlist instead of Qlist after C-q in selector
