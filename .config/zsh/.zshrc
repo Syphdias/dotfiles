@@ -102,8 +102,10 @@ PROMPT_EOL_MARK=$'%{\e]8;;\a\e]8;;\a%}%K{red} %k'  # reset OSC 8: romkatv/powerl
 # Source additional local files if they exist.
 z4h source "${ZDOTDIR}/env.zsh"
 
-# Ghostty shell integration
+# Integration
 z4h source "${GHOSTTY_RESOURCES_DIR}/shell-integration/zsh/ghostty-integration"
+z4h source /etc/profile.d/nix-daemon.sh
+z4h source ~/.config/op/plugins.sh
 
 # Extend PATH further
 [[ -n "$GOPATH" ]] && path+=($GOPATH/bin)
