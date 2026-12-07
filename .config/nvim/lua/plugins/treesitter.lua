@@ -61,23 +61,6 @@ return {
           --- Automatically jump forward to textobj, similar to targets.vim
           lookahead = true,
         },
-        swap = {
-          enable = true,
-          swap_next = {
-            ["<leader>na"] = "@parameter.inner",
-            ["<leader>nm"] = "@function.outer",
-          },
-          swap_previous = {
-            ["<leader>pa"] = "@parameter.inner",
-            ["<leader>pm"] = "@function.outer",
-          },
-        },
-      },
-      incremental_selection = {
-        keymaps = {
-          init_selection = "<M-d>",
-          node_incremental = "<M-d>",
-        },
       },
     },
   },

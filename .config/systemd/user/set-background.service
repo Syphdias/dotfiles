@@ -1,5 +1,6 @@
 [Unit]
 Description=~/bin/set-background.sh
+ConditionFileNotEmpty=%h/.config/dynamic-wallpaper-theme.src
 
 [Service]
 ExecStart=%h/bin/set-background.sh
