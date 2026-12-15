@@ -86,6 +86,8 @@
 [commit]
 	gpgsign = true
 	verbose = true
+[gpg "ssh"]
+    allowedSignersFile = ~/.config/git/allowed_signers
 [merge]
 	conflictstyle = zdiff3
 [rebase]
