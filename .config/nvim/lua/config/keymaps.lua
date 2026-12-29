@@ -85,3 +85,14 @@ vim.keymap.set("n", "<leader>ot", function()
 end, { desc = "Obisidian Template" })
 
 -- FIXME: open Trouble Qlist instead of Qlist after C-q in selector
+
+-- restore Neovim defaults for <C-h>/<C-l> (LazyVim maps them to window navigation)
+vim.keymap.del("n", "<C-h>")
+vim.keymap.set(
+  "n",
+  "<C-l>",
+  "<Cmd>nohlsearch<Bar>diffupdate"
+    .. '<Bar>call nvim_buf_clear_namespace(0, nvim_create_namespace("nvim.multicursor"), 0, -1)'
+    .. "<Bar>normal! <C-L><CR>",
+  { desc = ":help CTRL-L-default" }
+)
