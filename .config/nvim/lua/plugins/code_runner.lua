@@ -1,7 +1,6 @@
 return {
   {
     "CRAG666/code_runner.nvim",
-    config = true,
     keys = {
       { "<leader>pp", "<cmd>RunProject<cr>", desc = "Execute Code Runner project command" },
     },

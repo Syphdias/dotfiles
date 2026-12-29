@@ -11,6 +11,10 @@ local virtual_text_error = vim.tbl_extend("force", virtual_text, { severity = vi
 local current_line_error = { current_line = true, severity = vim.diagnostic.severity.ERROR }
 local current_line = { current_line = true }
 local virtual_text_current_line = vim.tbl_extend("force", virtual_text, current_line)
+-- for the cursor namespace: the global config already shows errors as virtual text
+local virtual_text_current_line_non_error = vim.tbl_extend("force", virtual_text_current_line, {
+  severity = { vim.diagnostic.severity.WARN, vim.diagnostic.severity.INFO, vim.diagnostic.severity.HINT },
+})
 
 ---@param param integer|table
 ---  - number: Set absolute diagnostic level (clamped to 1-9)
@@ -121,18 +125,19 @@ vim.api.nvim_create_autocmd("CursorHold", {
     local curline = vim.api.nvim_win_get_cursor(0)[1]
     local diagnostics = vim.diagnostic.get(args.buf, { lnum = curline - 1 })
 
+    -- signs and underline come from the global config; showing them here would double them
     if DIAGNOSTICS_ON_CURSOR == "virtual_text_or_lines" and #diagnostics > 1 then
       vim.diagnostic.show(ns, args.buf, diagnostics, {
-        signs = signs,
-        underline = true,
+        signs = false,
+        underline = false,
         virtual_text = false,
         virtual_lines = current_line,
       })
     else
       vim.diagnostic.show(ns, args.buf, diagnostics, {
-        signs = signs,
-        underline = true,
-        virtual_text = virtual_text_current_line,
+        signs = false,
+        underline = false,
+        virtual_text = virtual_text_current_line_non_error,
         virtual_lines = false,
       })
     end

@@ -8,13 +8,13 @@ vim.keymap.set({ "n", "v" }, "<leader>y", '"+y', { desc = "Copy to Clipboard" })
 vim.keymap.set({ "n", "v" }, "<leader>D", '"_d', { desc = "Delete without yanking" })
 
 -- fix visual block indent interruption
-vim.keymap.set({ "i", "n", "v" }, "<C-c>", "<Cmd>noh<CR><Esc>")
+vim.keymap.set({ "i", "n", "v" }, "<C-c>", "<Cmd>noh<CR><Esc>", { desc = "Escape and clear hlsearch" })
 -- disable ESC to train C-c
 -- vim.keymap.set({ "i", "n", "v" }, "<Esc>", "<nop>")
 
 -- split navigation with alt
 for _, key in ipairs({ "h", "j", "k", "l" }) do
-  vim.keymap.set({ "i", "n", "v" }, "<A-" .. key .. ">", "<cmd>wincmd " .. key .. "<cr>")
+  vim.keymap.set({ "i", "n", "v" }, "<A-" .. key .. ">", "<cmd>wincmd " .. key .. "<cr>", { desc = "Go to window " .. key })
 end
 
 vim.keymap.set({ "n" }, "<leader>wo", "<c-w>o", { desc = "Close all other windows" })
@@ -27,11 +27,12 @@ vim.keymap.set({ "n" }, "<leader>tt", function()
   return Snacks.terminal.toggle()
 end, { desc = "Toggle Snack Terminal" })
 
-vim.keymap.set({ "n" }, "<leader>gK", function()
+-- diagnostics "verbosity" levels (config/diagnostics.lua); <leader>ud stays LazyVim's on/off toggle
+vim.keymap.set({ "n" }, "<leader>uV", function()
   ChangeDiagnosticsLevel({ change = 1 })
 end, { desc = "Increase diagnostics level" })
 
-vim.keymap.set({ "n" }, "<leader>gk", function()
+vim.keymap.set({ "n" }, "<leader>uv", function()
   local count = vim.v.count
   if count > 0 then
     ChangeDiagnosticsLevel(count)

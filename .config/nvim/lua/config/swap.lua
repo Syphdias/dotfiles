@@ -37,8 +37,14 @@ function M.vertical(dir)
   if fn and fn[1] == vim.api.nvim_win_get_cursor(0)[1] - 1 then
     return swap(dir, "@function.outer")
   end
-  local count = vim.v.count1
-  vim.cmd(dir > 0 and ("move .+" .. count) or ("move .-" .. (count + 1)))
+  -- clamp to the buffer so the first/last line does not raise E16
+  local cur, last = vim.fn.line("."), vim.fn.line("$")
+  local target = math.max(1, math.min(cur + dir * vim.v.count1, last))
+  if target == cur then
+    return
+  end
+  -- `:move N` puts the line below line N
+  vim.cmd("move " .. (dir > 0 and target or target - 1))
   vim.cmd("normal! ==")
 end
 

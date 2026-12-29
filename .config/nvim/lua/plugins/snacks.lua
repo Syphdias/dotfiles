@@ -81,27 +81,36 @@ return {
         -- 2. if that adds nothing but the input is a directory, add the "/" (_projects -> _projects/,
         --    even though _projects_archive/ also matches)
         -- 3. otherwise it is ambiguous: do nothing (_p with _periodic/, _projects/)
+        -- Smart case: an all-lowercase input matches paths ignoring case, and the completed
+        -- text takes the path's real case (_projects/d -> _projects/DMS.md).
         ---@param picker snacks.Picker
         complete_path = function(picker)
           local input = picker.input:get()
-          local prefix ---@type string?
+          local key = input == input:lower() and string.lower or function(s)
+            return s
+          end
+          local head ---@type string? the first match's real-case spelling of the input
+          local rest ---@type string? common completion after the input, up to the next "/"
           local is_dir = false
           for _, item in ipairs(picker:items()) do
             local path = item.file
-            if path and vim.startswith(path, input) then
-              local candidate = input .. path:match("^[^/]*/?", #input + 1)
-              is_dir = is_dir or candidate == input .. "/"
-              prefix = prefix or candidate
-              while not vim.startswith(candidate, prefix) do
-                prefix = prefix:sub(1, -2)
+            if path and key(path:sub(1, #input)) == key(input) then
+              local segment = path:match("^[^/]*/?", #input + 1)
+              is_dir = is_dir or segment == "/"
+              head = head or path:sub(1, #input)
+              rest = rest or segment
+              while not vim.startswith(segment, rest) do
+                rest = rest:sub(1, -2)
               end
             end
           end
 
-          if prefix and #prefix > #input then
-            picker.input:set(prefix)
+          if not head then
+            return -- nothing listed starts with the input
+          elseif rest ~= "" then
+            picker.input:set(head .. rest)
           elseif is_dir and input ~= "" then
-            picker.input:set(input .. "/")
+            picker.input:set(head .. "/")
           end
         end,
       },

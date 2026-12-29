@@ -47,7 +47,15 @@ require("lazy").setup({
     version = false, -- always use the latest git commit
     -- version = "*", -- try installing the latest stable version for plugins that support semver
   },
-  install = { colorscheme = { "tokyonight", "catppuccin" } },
+  -- specs with `dev = true` use a local checkout in ~/git/private if it exists, else git
+  dev = {
+    path = function(plugin)
+      local dirs = { ["bases.nvim"] = "bases.nvim.links-in-columns" } -- checkouts not named like the plugin
+      return vim.fn.expand("~/git/private/") .. (dirs[plugin.name] or plugin.name)
+    end,
+    fallback = true,
+  },
+  install = { colorscheme = { "tokyonight" } },
   checker = { enabled = false, frequency = 604800 }, -- automatically check for plugin updates
   performance = {
     rtp = {
