@@ -40,15 +40,6 @@ return {
           },
         },
       },
-      lua_ls = {
-        settings = {
-          Lua = {
-            diagnostics = {
-              globals = { "vim" },
-            },
-          },
-        },
-      },
       --- @type lspconfig.options.jsonls
       jsonls = {
         settings = {
