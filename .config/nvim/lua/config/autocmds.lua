@@ -51,9 +51,7 @@ vim.api.nvim_create_autocmd("BufRead", {
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "json", "yaml", "markdown" },
   callback = function()
-    local path = vim.fn.expand("%:p")
-    local vault_path = vim.fn.expand("~/Documents/obsidian-palace")
-    if path:sub(1, #vault_path) ~= vault_path then
+    if not vim.startswith(vim.fn.expand("%:p"), vim.g.obsidian_vault .. "/") then
       vim.opt_local.conceallevel = 0
     end
   end,

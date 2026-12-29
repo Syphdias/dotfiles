@@ -8,3 +8,6 @@ opt.expandtab = true
 opt.tabstop = 4
 opt.softtabstop = 4
 opt.shiftwidth = 4
+
+-- Obsidian vault, used by the obsidian/bases/dataview specs, the snacks create_file action, and autocmds
+vim.g.obsidian_vault = vim.fn.expand("~/Documents/obsidian-palace")

@@ -60,7 +60,7 @@ end
 
 vim.keymap.set("n", "<leader>ot", function()
   Snacks.picker.files({
-    dirs = { "~/Documents/obsidian-palace/_meta/templates" },
+    dirs = { vim.g.obsidian_vault .. "/_meta/templates" },
 
     confirm = function(picker, item)
       picker:close()
