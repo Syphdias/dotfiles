@@ -16,22 +16,6 @@ return {
   },
 
   {
-    "CRAG666/betterTerm.nvim",
-    keys = {
-      {
-        "<leader>tt",
-        function()
-          require("betterTerm").open()
-        end,
-        { desc = "Open terminal" },
-      },
-    },
-    opts = {
-      position = "bot",
-    },
-  },
-
-  {
     "folke/which-key.nvim",
     opts = {
       spec = {

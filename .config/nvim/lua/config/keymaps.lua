@@ -5,7 +5,7 @@
 vim.keymap.set({ "n", "v" }, "<leader>y", '"+y', { desc = "Copy to Clipboard" })
 
 -- delete without yanking
-vim.keymap.set({ "n", "v" }, "<leader>d", '"_d', { desc = "Delete without yanking" })
+vim.keymap.set({ "n", "v" }, "<leader>D", '"_d', { desc = "Delete without yanking" })
 
 -- fix visual block indent interruption
 vim.keymap.set({ "i", "n", "v" }, "<C-c>", "<Cmd>noh<CR><Esc>")
@@ -23,7 +23,7 @@ vim.keymap.set({ "n", "v" }, "<leader>gd", function()
   return require("gitsigns").preview_hunk()
 end, { desc = "Preview Hunk" })
 
-vim.keymap.set({ "n" }, "<leader>ts", function()
+vim.keymap.set({ "n" }, "<leader>tt", function()
   return Snacks.terminal.toggle()
 end, { desc = "Toggle Snack Terminal" })
 
